@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Кондитерская 3D — Сладкий мир</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fbe9d2 0%, #f5c6a0 100%);
+            color: #3e2a1f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 175, 0.9);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,200,0.8);
+        }
+
+        .header {
+            padding: 28px 24px;
+            background: rgba(92, 52, 31, 0.75);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid #ffcf9a;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, #fff2df, #ffd6a5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #ffeedd;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .model-wrapper {
+            height: 60vh;
+            min-height: 500px;
+            background: radial-gradient(circle at 30% 20%, #ffefdb, #fcdbb0);
+            position: relative;
+            border-bottom: 3px solid #e7b87b;
+        }
+
+        /* декоративные кондитерские элементы поверх канваса (не мешают 3D) */
+        .model-wrapper::before {
+            content: "🧁";
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            font-size: 48px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 2;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .model-wrapper::after {
+            content: "🍰";
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 52px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 2;
+            transform: rotate(10deg);
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            --progress-bar-color: #e2a36b;
+            --progress-bar-height: 4px;
+        }
+
+        .controls {
+            padding: 24px 20px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: rgba(245, 220, 185, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        button {
+            background: #fbe9ce;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 60px;
+            color: #5a2e1a;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 #bc8f6b;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #bc8f6b;
+        }
+
+        button:hover {
+            background: #ffefdb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #bc8f6b;
+        }
+
+        .info {
+            padding: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #6b4226;
+            background: rgba(255, 245, 230, 0.7);
+            border-top: 1px solid #f7d5aa;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* стили для model-viewer сладкая атмосфера */
+        model-viewer::part(default-progress-bar) {
+            background-color: #e2a36b;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>🍰 Сладкая галерея 🧁</h1>
+        <p>✨ ароматный десерт в 3D ✨</p>
+    </div>
+
+    <div class="model-wrapper">
+        <model-viewer
+            id="viewer"
+            src="https://kira322pro.github.io/333Dd/untitled.glb"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="15deg"
+            exposure="1.3"
+            shadow-intensity="0.6"
+            environment-image="neutral"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            alt="Сладкий пончик в 3D"
+            camera-orbit="45deg 75deg 2.5m"
+            style="background: radial-gradient(circle at center, #ffe2bb, #f5cba0);"
+        ></model-viewer>
+    </div>
+
+    <div class="controls">
+        <button onclick="resetView()">🍩 Сброс камеры</button>
+        <button onclick="toggleRotate()">🎂 Вращение: ВКЛ/ВЫКЛ</button>
+        <button onclick="activateAR()">🍬 AR просмотр</button>
+    </div>
+
+    <div class="info">
+        🧁 Управление: мышь/палец — вращайте десерт • колёсико/жест — приближение • наслаждайтесь вкусным 3D!
+    </div>
+
+</div>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+<script>
+    const viewer = document.getElementById('viewer');
+
+    // Функция сброса камеры с дополнительным сладким эффектом (только визуальная кастомизация)
+    function resetView() {
+        viewer.cameraOrbit = '25deg 75deg 2.2m';
+        viewer.cameraTarget = 'auto auto auto';
+        // Маленькая анимация "сладости" — краткое изменение экспозиции (эффект)
+        viewer.exposure = 1.6;
+        setTimeout(() => {
+            viewer.exposure = 1.3;
+        }, 300);
+    }
+
+    function toggleRotate() {
+        viewer.autoRotate = !viewer.autoRotate;
+        // добавим обратную связь для кнопки (не обязательно, но приятно)
+        const btn = event.target;
+        if(viewer.autoRotate) {
+            btn.style.background = "#f7cf9f";
+            btn.style.transform = "translateY(-1px)";
+        } else {
+            btn.style.background = "#fbe9ce";
+            btn.style.transform = "translateY(0px)";
+        }
+        setTimeout(() => {
+            btn.style.transform = "";
+        }, 150);
+    }
+
+    function activateAR() {
+        if (viewer.canActivateAR) {
+            viewer.activateAR();
+        } else {
+            alert("🍰 AR режим не поддерживается вашим устройством, но 3D-десерт всегда с вами!");
+        }
+    }
+
+    // добавим лёгкую "кондитерскую" атмосферу: при загрузке покажем вращение и установим сладкий цвет фона через shadow
+    window.addEventListener('load', () => {
+        // делаем окружение более тёплым (через стиль модели)
+        viewer.environmentImage = "legacy";
+        viewer.skyboxImage = null;
+        // чтобы модель выглядела вкусно, выставим приятный tone mapping (доступно в model-viewer через настройки, но они по умолчанию хороши)
+        viewer.style.filter = "drop-shadow(0 8px 20px rgba(0,0,0,0.2))";
+        // добавим эффект "конфетти" не ломая код — просто радуем глаз (без изменения логики)
+        console.log("🍩 Добро пожаловать в кондитерскую 3D! Наслаждайтесь моделью.");
+    });
+</script>
+
+</body>
+</html>
